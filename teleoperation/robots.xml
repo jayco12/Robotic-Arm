@@ -1,0 +1,183 @@
+<mujoco model="MaverickArm">
+
+    <compiler angle="degree"/>
+
+    <option timestep="0.005" gravity="0 0 -9.81"/>
+
+    <worldbody>
+
+        <light pos="0 0 2"/>
+
+        <geom
+            name="floor"
+            type="plane"
+            size="1 1 0.1"
+            rgba="0.15 0.18 0.22 1"
+        />
+
+        <body name="base" pos="0 0 0.03">
+
+            <joint
+                name="base_rotation"
+                type="hinge"
+                axis="0 0 1"
+                range="-90 90"
+                damping="0.1"
+            />
+
+            <geom
+                type="cylinder"
+                size="0.05 0.03"
+                rgba="0.3 0.3 0.3 1"
+                mass="0.15"
+            />
+
+            <body name="shoulder" pos="0 0 0.04">
+
+                <joint
+                    name="shoulder_rotation"
+                    type="hinge"
+                    axis="0 -1 0"
+                    range="0 135"
+                    damping="0.1"
+                />
+
+                <geom
+                    type="capsule"
+                    fromto="0 0 0 0.08 0 0"
+                    size="0.012"
+                    mass="0.04"
+                    rgba="0 0.8 0.9 1"
+                />
+
+                <body name="elbow" pos="0.08 0 0">
+
+                    <joint
+                        name="elbow_rotation"
+                        type="hinge"
+                        axis="0 -1 0"
+                        range="-150 0"
+                        damping="0.1"
+                    />
+
+                    <geom
+                        type="capsule"
+                        fromto="0 0 0 0.08 0 0"
+                        size="0.01"
+                        mass="0.025"
+                        rgba="0.2 0.4 1 1"
+                    />
+
+                    <site
+                        name="end_effector"
+                        pos="0.08 0 0"
+                        size="0.008"
+                        rgba="1 0 0 1"
+                    />
+                    <body name="gripper" pos="0.08 0 0">
+                        <joint name="wrist_rotation"
+                            type="hinge"
+                            axis="0 -1 0"
+                            range="-135 135"
+                            damping="0.05"/>
+
+                        <geom type="box"
+                            size="0.008 0.025 0.008"
+                            mass="0.01"
+                            rgba="0.7 0.7 0.7 1"/>
+
+                        <body name="left_finger" pos="0.008 0.022 0">
+
+                            <joint name="left_slide"
+                                type="slide"
+                                axis="0 -1 0"
+                                range="0 0.015"
+                                damping="0.5"/>
+
+                            <geom type="box"
+                                pos="0.015 0 0"
+                                size="0.018 0.004 0.009"
+                                mass="0.005"
+                                friction="2 0.1 0.01"/>
+
+                        </body>
+
+                        <body name="right_finger" pos="0.008 -0.022 0">
+
+                            <joint name="right_slide"
+                                type="slide"
+                                axis="0 1 0"
+                                range="0 0.015"
+                                damping="0.5"/>
+
+                            <geom type="box"
+                                pos="0.015 0 0"
+                                size="0.018 0.004 0.009"
+                                mass="0.005"
+                                friction="2 0.1 0.01"/>
+
+                        </body>
+
+                    </body>
+
+                </body>
+
+            </body>
+
+        </body>
+        <geom name="table"
+            type="box"
+            pos="0.16 0 0.04"
+            size="0.055 0.1 0.04"
+            rgba="0.5 0.35 0.2 1"/>
+
+        <body name="cube" pos="0.14 0 0.092">
+
+            <freejoint/>
+
+            <geom type="box"
+                size="0.012 0.012 0.012"
+                mass="0.008"
+                friction="2 0.1 0.01"
+                rgba="1 0.3 0.1 1"/>
+
+        </body>
+
+    </worldbody>
+
+    <actuator>
+
+        <position
+            name="base_servo"
+            joint="base_rotation"
+            kp="3"
+        />
+
+        <position
+            name="shoulder_servo"
+            joint="shoulder_rotation"
+            kp="3"
+        />
+
+        <position
+            name="elbow_servo"
+            joint="elbow_rotation"
+            kp="3"
+        />
+        <position name="left_gripper"
+            joint="left_slide"
+            kp="100"
+            forcerange="-2 2"/>
+
+        <position name="right_gripper"
+            joint="right_slide"
+            kp="100"
+            forcerange="-2 2"/>
+        <position name="wrist_servo"
+          joint="wrist_rotation"
+          kp="2"
+          forcerange="-1 1"/>
+
+    </actuator>
+
+</mujoco>
