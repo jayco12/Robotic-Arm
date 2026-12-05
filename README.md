@@ -12,6 +12,8 @@ The project implements a webcam-based teleoperation system that detects hand lan
 
 The system consists of a MuJoCo simulation and a physical robotic arm constructed using reinforced cardboard and micro servos.
 
+![Physical robotic arm](images/image.JPG)
+[Watch the robotic arm demonstration](images/prototype.MOV)
 ## Key Features
 
 - Real-time hand tracking using MediaPipe
